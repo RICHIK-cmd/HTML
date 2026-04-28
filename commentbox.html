@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comment Box</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            margin-top: 50px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .comments {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .comment {
+            background: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Comment Box</h2>
+
+    <textarea id="commentInput" placeholder="Write your comment..."></textarea><br>
+
+    <button onclick="addComment()">Post Comment</button>
+
+    <div class="comments" id="commentSection"></div>
+</div>
+
+<script>
+    function addComment() {
+        let input = document.getElementById("commentInput");
+        let text = input.value.trim();
+
+        if (text === "") {
+            alert("Comment cannot be empty!");
+            return;
+        }
+
+        let newComment = document.createElement("div");
+        newComment.className = "comment";
+        newComment.innerText = text;
+
+        document.getElementById("commentSection").appendChild(newComment);
+
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
