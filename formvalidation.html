@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <style>
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+First Name: <input type="text" id="fname"><span class="error" id="e1"></span><br><br>
+Last Name: <input type="text" id="lname"><span class="error" id="e2"></span><br><br>
+Email: <input type="text" id="email"><span class="error" id="e3"></span><br><br>
+User ID: <input type="text" id="uid"><span class="error" id="e4"></span><br><br>
+Password: <input type="password" id="pass"><span class="error" id="e5"></span><br><br>
+Confirm Password: <input type="password" id="cpass"><span class="error" id="e6"></span><br><br>
+
+<input type="submit" value="Submit">
+
+</form>
+
+<script>
+function validateForm() {
+    let valid = true;
+
+    let fname = document.getElementById("fname").value;
+    let lname = document.getElementById("lname").value;
+    let email = document.getElementById("email").value;
+    let uid = document.getElementById("uid").value;
+    let pass = document.getElementById("pass").value;
+    let cpass = document.getElementById("cpass").value;
+
+    document.querySelectorAll(".error").forEach(e => e.innerText = "");
+
+    if (fname === "") { document.getElementById("e1").innerText = "Required"; valid = false; }
+    if (lname === "") { document.getElementById("e2").innerText = "Required"; valid = false; }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+        document.getElementById("e3").innerText = "Invalid Email";
+        valid = false;
+    }
+
+    if (uid === "") { document.getElementById("e4").innerText = "Required"; valid = false; }
+    if (pass === "") { document.getElementById("e5").innerText = "Required"; valid = false; }
+
+    if (cpass !== pass || cpass === "") {
+        document.getElementById("e6").innerText = "Passwords do not match";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
