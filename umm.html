@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Interactive CV</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+    header {
+      background: #002147;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .profile img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    h2 {
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+    }
+    .section {
+      margin-top: 20px;
+    }
+    ul {
+      list-style-type: square;
+    }
+    .toggle-btn {
+      background: #002147;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+    .hidden {
+      display: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body><header>
+  TIU LOGO | My Online CV
+</header><div class="container">
+  <div class="profile">
+    <img src="https://via.placeholder.com/120" alt="Profile Photo">
+    <div>
+      <h1>Your Name</h1>
+      <p>Email: your@email.com</p>
+      <p>Phone: 1234567890</p>
+      <p>Address: Your Address Here</p>
+    </div>
+  </div>  <div class="section">
+    <button class="toggle-btn" onclick="toggleSection('experience')">Show/Hide Experience</button>
+    <div id="experience">
+      <h2>Experience</h2>
+      <ul>
+        <li>Intern at XYZ Company</li>
+        <li>Project: Web Application Development</li>
+      </ul>
+    </div>
+  </div>  <div class="section">
+    <button class="toggle-btn" onclick="toggleSection('skills')">Show/Hide Skills</button>
+    <div id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML, CSS, JavaScript</li>
+        <li>C, C++ Programming</li>
+        <li>Database Management</li>
+      </ul>
+    </div>
+  </div>  <div class="section">
+    <button class="toggle-btn" onclick="toggleSection('marks')">Show/Hide Marks</button>
+    <div id="marks">
+      <h2>Marks</h2>
+      <table>
+        <tr>
+          <th>Subject</th>
+          <th>Marks</th>
+        </tr>
+        <tr><td>Mathematics</td><td>85</td></tr>
+        <tr><td>Computer Science</td><td>90</td></tr>
+        <tr><td>English</td><td>80</td></tr>
+      </table>
+    </div>
+  </div>  <div class="section">
+    <button class="toggle-btn" onclick="toggleSection('hobbies')">Show/Hide Hobbies</button>
+    <div id="hobbies">
+      <h2>Hobbies</h2>
+      <ul>
+        <li>Coding</li>
+        <li>Gaming</li>
+        <li>Reading Books</li>
+      </ul>
+    </div>
+  </div>
+</div><script>
+  function toggleSection(id) {
+    const element = document.getElementById(id);
+    element.classList.toggle('hidden');
+  }
+</script></body>
+</html>
