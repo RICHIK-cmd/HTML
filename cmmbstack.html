@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comment Box</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        textarea {
+            width: 300px;
+            height: 80px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 5px 10px;
+        }
+
+        .comments {
+            width: 320px;
+            margin: 20px auto;
+            text-align: left;
+        }
+
+        .comment {
+            background: #f1f1f1;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Comment Box</h2>
+
+<textarea id="commentInput" placeholder="Enter your comment"></textarea><br>
+<button onclick="addComment()">Add Comment</button>
+
+<div class="comments" id="commentSection"></div>
+
+<script>
+    function addComment() {
+        let input = document.getElementById("commentInput");
+        let commentText = input.value;
+
+        if (commentText.trim() === "") {
+            alert("Enter something!");
+            return;
+        }
+
+        let newComment = document.createElement("div");
+        newComment.classList.add("comment");
+        newComment.innerText = commentText;
+
+        document.getElementById("commentSection").appendChild(newComment);
+
+        input.value = ""; // clear input
+    }
+</script>
+
+</body>
+</html>
